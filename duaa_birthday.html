@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Duaa 💖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#fff1f8,#ede9fe);
+  overflow:hidden;
+  text-align:center;
+}
+
+/* BALLOONS */
+.balloon{
+  position:absolute;
+  bottom:-120px;
+  width:55px;height:75px;
+  border-radius:50%;
+  animation:float linear infinite;
+  opacity:.9;
+}
+.balloon::after{
+  content:"";
+  position:absolute;
+  width:2px;height:35px;
+  background:#aaa;
+  left:50%;top:75px;
+}
+@keyframes float{to{transform:translateY(-130vh);}}
+
+/* MAIN */
+.container{
+  position:relative;
+  z-index:5;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+h1{
+  font-size:3.2rem;
+  color:#c026d3;
+  animation:fade 2s forwards;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.options{display:none;margin-top:30px;}
+button{
+  padding:14px 30px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ec4899,#8b5cf6);
+  color:white;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.1);}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+
+/* LETTER */
+.letter{
+  width:520px;
+  background:#fffaf0;
+  padding:40px;
+  border-radius:12px;
+  clip-path:polygon(2% 0,98% 2%,100% 98%,0 100%);
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  position:relative;
+}
+.corner{
+  position:absolute;
+  left:-35px;top:-35px;
+  font-size:40px;
+}
+.letter p{font-size:1.1rem;color:#444;line-height:1.6}
+
+/* ANIMALS */
+.animals{
+  font-size:60px;
+  animation:dance .8s infinite alternate;
+}
+@keyframes dance{from{transform:translateY(0)}to{transform:translateY(-15px)}}
+
+/* CONFETTI */
+.confetti{
+  position:absolute;
+  width:10px;height:10px;
+  background:red;
+  animation:fall 2s linear infinite;
+}
+@keyframes fall{to{transform:translateY(120vh) rotate(360deg);}}
+
+/* PROPOSAL YES BIG */
+.bigYes{
+  font-size:2.2rem;
+  padding:20px 60px;
+}
+</style>
+</head>
+<body>
+
+<script>
+const colors=["#f472b6","#c084fc","#60a5fa","#34d399","#facc15"];
+for(let i=0;i<35;i++){
+  let b=document.createElement("div");
+  b.className="balloon";
+  b.style.left=Math.random()*100+"vw";
+  b.style.background=colors[Math.floor(Math.random()*colors.length)];
+  b.style.animationDuration=6+Math.random()*6+"s";
+  document.body.appendChild(b);
+}
+</script>
+
+<div class="container">
+  <h1>🎉 Happy Birthday Duaa 🎂</h1>
+  <button onclick="showOptions()">🎁 A Surprise For You</button>
+
+  <div class="options" id="options">
+    <button onclick="openLetter()">💌 Letter For You</button>
+    <button onclick="openAnimals()">🐻 Special Addition</button>
+    <button onclick="openProposal()">🎂 Cute Surprise</button>
+  </div>
+</div>
+
+<!-- LETTER -->
+<div class="popup" id="letterPop">
+  <div class="letter">
+    <div class="corner">🎈💜🎈💗</div>
+    <p>
+      <b>Happy birthday, my love Duaa 🎉</b><br><br>
+      May your day be as beautiful and kind as your heart.<br>
+      Wishing you endless smiles, success, and happiness always.<br>
+      May all your dreams come true today and forever ✨
+    </p><br>
+    <button onclick="closeAll()">Close</button>
+  </div>
+</div>
+
+<!-- ANIMALS -->
+<div class="popup" id="animalPop">
+  <div style="background:white;padding:40px;border-radius:20px">
+    <div class="animals">🦁 🐻 🐼 🤍🐻</div>
+    <p style="font-size:1.6rem;color:#db2777">
+      🎉 Happy Birthday Duaa Madam 💖
+    </p><br>
+    <button onclick="closeAll()">Close</button>
+  </div>
+</div>
+
+<!-- PROPOSAL -->
+<div class="popup" id="proposalPop">
+  <div style="background:white;padding:40px;border-radius:20px">
+    <div style="font-size:70px">🐻🎂</div>
+    <button onclick="blow()">🎂 Blow the Candles</button>
+    <div id="question" style="display:none">
+      <p style="font-size:1.5rem">
+        Happy Birthday Duaa 💖<br>
+        Will you marry me?
+      </p>
+      <button id="yesBtn" onclick="yes()">YES</button>
+      <button onclick="no()">NO</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showOptions(){options.style.display="block";}
+function openLetter(){letterPop.style.display="flex";}
+function openAnimals(){animalPop.style.display="flex";}
+function openProposal(){proposalPop.style.display="flex";}
+function closeAll(){
+  letterPop.style.display="none";
+  animalPop.style.display="none";
+  proposalPop.style.display="none";
+}
+function blow(){
+  question.style.display="block";
+  for(let i=0;i<40;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+function no(){
+  yesBtn.classList.add("bigYes");
+}
+function yes(){
+  question.innerHTML="<h2>💍 You have no other option dude ❤️</h2>";
+}
+</script>
+
+</body>
+</html>
